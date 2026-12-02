@@ -580,9 +580,6 @@ const ru: Catalog = {
   'p.yourOpinion': 'Ваше мнение',
   'p.rateHelp': 'Нравится DinoLearn? Оценка или короткий отзыв в магазине помогает другим родителям найти приложение. Это бесплатно и совершенно добровольно.',
   'p.rateBtn': 'Оценить DinoLearn',
-  'p.rateAsk': 'Нравится DinoLearn?',
-  'p.rateLater': 'Позже',
-  'p.rateNever': 'Больше не спрашивать',
 };
 
 export default ru;

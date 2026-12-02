@@ -392,9 +392,6 @@ const tr: Catalog = {
   'p.yourOpinion': 'Görüşünüz',
   'p.rateHelp': 'DinoLearn\'ü beğendiniz mi? Mağazada bir puan ya da kısa bir yorum, diğer ebeveynlerin uygulamayı bulmasına yardımcı olur. Ücretsizdir ve tamamen size kalmıştır.',
   'p.rateBtn': 'DinoLearn\'ü değerlendir',
-  'p.rateAsk': 'DinoLearn\'ü beğendiniz mi?',
-  'p.rateLater': 'Sonra',
-  'p.rateNever': 'Bir daha sorma',
 };
 
 export default tr;

@@ -345,9 +345,6 @@ const ne: Catalog = {
   'p.yourOpinion': 'तपाईंको राय',
   'p.rateHelp': 'के तपाईंलाई DinoLearn मन पर्यो? स्टोरमा रेटिङ वा छोटो समीक्षाले अरू अभिभावकलाई यो फेला पार्न मद्दत गर्छ। यो निःशुल्क छ र पूर्ण रूपमा तपाईंको इच्छामा निर्भर छ।',
   'p.rateBtn': 'DinoLearn रेट गर्नुहोस्',
-  'p.rateAsk': 'के तपाईंलाई DinoLearn मन पर्यो?',
-  'p.rateLater': 'पछि',
-  'p.rateNever': 'फेरि नसोध्नुहोस्',
 };
 
 export default ne;

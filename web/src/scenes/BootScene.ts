@@ -198,8 +198,8 @@ export class BootScene extends Phaser.Scene {
     this.packProgress = undefined;
     this.label = '';
     this.drawProgress();
-    // Lien de test d'un jeu à un niveau donné (« ?jeu=LO-12&niveau=7 ») : directement le jeu.
-    const query = new URLSearchParams(location.search);
+    // En développement seulement : lien de test d'un jeu à un niveau donné (« ?jeu=LO-12&niveau=7 ») : directement le jeu.
+    const query = new URLSearchParams(import.meta.env.DEV ? location.search : '');
     const testLevel = Math.max(1, Math.min(20, Number(query.get('niveau')) || 1));
     if (query.get('jeu') === 'LO-12') this.scene.start('Code', { testLevel });
     else if (query.get('jeu') === 'LO-13') this.scene.start('Sudoku', { testLevel });

@@ -1,0 +1,2 @@
+• Automatische Bewertungseinladung entfernt
+• Tempo und Tonhöhe der Dino-Stimme einstellbar

@@ -560,9 +560,6 @@ const ur: Catalog = {
   'p.yourOpinion': 'آپ کی رائے',
   'p.rateHelp': 'کیا آپ کو DinoLearn پسند ہے؟ اسٹور پر ریٹنگ یا مختصر تبصرہ دوسرے والدین کو اسے ڈھونڈنے میں مدد دیتا ہے۔ یہ مفت ہے اور مکمل طور پر آپ کی مرضی پر ہے۔',
   'p.rateBtn': 'DinoLearn کو ریٹ کریں',
-  'p.rateAsk': 'کیا آپ کو DinoLearn پسند ہے؟',
-  'p.rateLater': 'بعد میں',
-  'p.rateNever': 'دوبارہ نہ پوچھیں',
 };
 
 export default ur;

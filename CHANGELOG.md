@@ -2,6 +2,11 @@
 
 Les nouveautés de chaque version de DinoLearn (en français). Les fichiers à télécharger sont sur la page des [releases](https://github.com/pickywawa/dinolearn/releases).
 
+## DinoLearn 0.28.1 — Plus d'invitation automatique à l'avis
+
+- L'**invitation à donner son avis** qui s'ouvrait dans l'espace parents après un temps de jeu est **supprimée** (règle 5.6.1 d'Apple). Le bouton « Donner mon avis » reste dans les Réglages.
+- Le lien de test d'un jeu (`?jeu=…`) ne fonctionne plus qu'en développement, et la page d'essai des voix n'est plus embarquée dans l'appli.
+
 ## DinoLearn 0.28.0 — Voix du dino réglable
 
 - **Espace parents → Son et voix** : deux curseurs pour régler la **vitesse** et les **aigus** de la voix du dino (avec un bouton « Voix d'origine »). La voix se rejoue à chaque réglage pour l'essayer tout de suite.

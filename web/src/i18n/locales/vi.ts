@@ -424,9 +424,6 @@ const vi: Catalog = {
   'p.yourOpinion': 'Ý kiến của bạn',
   'p.rateHelp': 'Bạn có thích DinoLearn không? Một lượt đánh giá hoặc nhận xét ngắn trên cửa hàng giúp các phụ huynh khác tìm thấy ứng dụng. Việc này miễn phí và hoàn toàn tự nguyện.',
   'p.rateBtn': 'Đánh giá DinoLearn',
-  'p.rateAsk': 'Bạn có thích DinoLearn không?',
-  'p.rateLater': 'Để sau',
-  'p.rateNever': 'Đừng hỏi lại',
 };
 
 export default vi;

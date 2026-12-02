@@ -6,4 +6,6 @@ import { fileURLToPath } from 'node:url';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 rmSync(join(dist, 'voice'), { recursive: true, force: true });
+// Page d'essai des voix (réservée au site) : elle chargerait du code distant, rien à faire dans l'appli.
+rmSync(join(dist, 'voix.html'), { force: true });
 console.log('Packs de reconnaissance retirés de l\'appli (téléchargés au premier lancement).');

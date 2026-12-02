@@ -380,9 +380,6 @@ const uk: Catalog = {
   'p.yourOpinion': 'Ваша думка',
   'p.rateHelp': 'Подобається DinoLearn? Оцінка або короткий відгук у магазині допомагає іншим батькам знайти застосунок. Це безплатно й цілком добровільно.',
   'p.rateBtn': 'Оцінити DinoLearn',
-  'p.rateAsk': 'Подобається DinoLearn?',
-  'p.rateLater': 'Пізніше',
-  'p.rateNever': 'Більше не питати',
 };
 
 export default uk;

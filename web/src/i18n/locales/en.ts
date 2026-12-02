@@ -675,9 +675,6 @@ const en: Catalog = {
   'p.yourOpinion': 'Your opinion',
   'p.rateHelp': 'Do you like DinoLearn? A rating or a short review in the store helps other parents find it. It is free and entirely up to you.',
   'p.rateBtn': 'Rate DinoLearn',
-  'p.rateAsk': 'Enjoying DinoLearn?',
-  'p.rateLater': 'Later',
-  'p.rateNever': 'Don\'t ask again',
 };
 
 export default en;

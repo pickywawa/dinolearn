@@ -385,9 +385,6 @@ const pl: Catalog = {
   'p.yourOpinion': 'Twoja opinia',
   'p.rateHelp': 'Podoba Ci się DinoLearn? Ocena lub krótka opinia w sklepie pomaga innym rodzicom znaleźć aplikację. To bezpłatne i całkowicie dobrowolne.',
   'p.rateBtn': 'Oceń DinoLearn',
-  'p.rateAsk': 'Podoba Ci się DinoLearn?',
-  'p.rateLater': 'Później',
-  'p.rateNever': 'Nie pytaj więcej',
 };
 
 export default pl;

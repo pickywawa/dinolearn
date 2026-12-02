@@ -553,9 +553,6 @@ const id: Catalog = {
   'p.yourOpinion': 'Pendapat Anda',
   'p.rateHelp': 'Suka DinoLearn? Penilaian atau ulasan singkat di toko membantu orang tua lain menemukannya. Gratis dan sepenuhnya sukarela.',
   'p.rateBtn': 'Beri nilai DinoLearn',
-  'p.rateAsk': 'Suka DinoLearn?',
-  'p.rateLater': 'Nanti',
-  'p.rateNever': 'Jangan tanya lagi',
 };
 
 export default id;

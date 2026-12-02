@@ -12,6 +12,28 @@ VERSION = json.load(open(os.path.join(HERE, '..', 'package.json')))['version']
 
 # Pour chaque langue : les nouveautés, puis la ligne du micro (seulement là où il y a des jeux à voix haute).
 NOTES = {
+  '0.28.1': {
+    'fr': (["L'invitation automatique à donner un avis est supprimée", 'Réglage de la vitesse et des aigus de la voix du dino'], ''),
+    'en': (['Removed the automatic review invitation', "New settings for the dino voice's speed and pitch"], ''),
+    'es': (['Se elimina la invitación automática a opinar', 'Ajustes de velocidad y tono de la voz del dino'], ''),
+    'it': (["Rimosso l'invito automatico a recensire", 'Regolazione di velocità e tono della voce del dino'], ''),
+    'de': (['Automatische Bewertungseinladung entfernt', 'Tempo und Tonhöhe der Dino-Stimme einstellbar'], ''),
+    'pt': (['Removido o convite automático para avaliar', 'Ajuste de velocidade e tom da voz do dino'], ''),
+    'ru': (['Убрано автоматическое приглашение оставить отзыв', 'Настройка скорости и высоты голоса динозавра'], ''),
+    'zh': (['移除了自动评价邀请', '可调节小恐龙声音的语速和音调'], ''),
+    'hi': (['अपने-आप आने वाला समीक्षा निमंत्रण हटाया गया', 'डिनो की आवाज़ की गति और स्वर की सेटिंग'], ''),
+    'ar': (['إزالة دعوة التقييم التلقائية', 'ضبط سرعة وحدّة صوت الديناصور'], ''),
+    'ur': (['خودکار رائے کی دعوت ہٹا دی گئی', 'ڈینو کی آواز کی رفتار اور سُر کی ترتیب'], ''),
+    'bn': (['স্বয়ংক্রিয় রিভিউ আমন্ত্রণ সরানো হয়েছে', 'ডিনোর কণ্ঠের গতি ও স্বর ঠিক করার সেটিং'], ''),
+    'id': (['Ajakan ulasan otomatis dihapus', 'Pengaturan kecepatan dan nada suara dino'], ''),
+    'vi': (['Đã bỏ lời mời đánh giá tự động', 'Chỉnh tốc độ và cao độ giọng khủng long'], ''),
+    'tr': (['Otomatik yorum daveti kaldırıldı', 'Dino sesinin hızı ve inceliği ayarlanabilir'], ''),
+    'fa': (['دعوت خودکار به ثبت نظر حذف شد', 'تنظیم سرعت و زیروبمی صدای دایناسور'], ''),
+    'pl': (['Usunięto automatyczne zaproszenie do opinii', 'Ustawienia tempa i wysokości głosu dinozaura'], ''),
+    'uk': (['Прибрано автоматичне запрошення залишити відгук', 'Налаштування швидкості та висоти голосу динозавра'], ''),
+    'ne': (['स्वचालित समीक्षा निमन्त्रणा हटाइयो', 'डिनोको आवाजको गति र स्वर सेटिङ'], ''),
+    'ko': (['자동 리뷰 요청 삭제', '공룡 목소리 속도와 높낮이 설정'], ''),
+  },
   '0.27.0': {
     'fr': (['Voix du dino plus forte, surtout sur iPhone', 'Mots mieux prononcés (kiwi, accents circonflexes…)', 'Devinettes à voix haute : un point d\'interrogation remplace l\'image', 'Espace parents : invitation à donner son avis sur le store', 'Petites corrections'], ''),
     'en': (['Louder dino voice, especially on iPhone', 'Parents\' area: an invitation to leave a review on the store', 'Small fixes'], ''),

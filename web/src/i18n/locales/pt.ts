@@ -576,9 +576,6 @@ const pt: Catalog = {
   'p.yourOpinion': 'A sua opinião',
   'p.rateHelp': 'Gosta do DinoLearn? Uma avaliação ou um pequeno comentário na loja ajuda outros pais a encontrá-lo. É grátis e totalmente opcional.',
   'p.rateBtn': 'Avaliar o DinoLearn',
-  'p.rateAsk': 'Gosta do DinoLearn?',
-  'p.rateLater': 'Mais tarde',
-  'p.rateNever': 'Não perguntar novamente',
 };
 
 export default pt;

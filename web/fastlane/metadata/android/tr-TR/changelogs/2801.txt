@@ -1,0 +1,2 @@
+• Otomatik yorum daveti kaldırıldı
+• Dino sesinin hızı ve inceliği ayarlanabilir

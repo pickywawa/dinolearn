@@ -378,9 +378,6 @@ const fa: Catalog = {
   'p.yourOpinion': 'نظر شما',
   'p.rateHelp': 'آیا DinoLearn را دوست دارید؟ امتیاز یا یک نقد کوتاه در فروشگاه به والدین دیگر کمک می‌کند آن را پیدا کنند. رایگان است و کاملاً به میل شماست.',
   'p.rateBtn': 'امتیاز دادن به DinoLearn',
-  'p.rateAsk': 'آیا DinoLearn را دوست دارید؟',
-  'p.rateLater': 'بعداً',
-  'p.rateNever': 'دیگر نپرس',
 };
 
 export default fa;

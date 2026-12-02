@@ -564,9 +564,6 @@ const ar: Catalog = {
   'p.yourOpinion': 'رأيك',
   'p.rateHelp': 'هل يعجبك DinoLearn؟ تقييم أو تعليق قصير في المتجر يساعد الأهل الآخرين على العثور عليه. الأمر مجاني وبمحض اختيارك.',
   'p.rateBtn': 'قيّم DinoLearn',
-  'p.rateAsk': 'هل يعجبك DinoLearn؟',
-  'p.rateLater': 'لاحقًا',
-  'p.rateNever': 'لا تسأل مرة أخرى',
 };
 
 export default ar;

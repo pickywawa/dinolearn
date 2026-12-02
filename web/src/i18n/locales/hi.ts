@@ -567,9 +567,6 @@ const hi: Catalog = {
   'p.yourOpinion': 'आपकी राय',
   'p.rateHelp': 'क्या आपको DinoLearn पसंद है? स्टोर पर रेटिंग या छोटी समीक्षा से दूसरे माता-पिता इसे आसानी से ढूँढ पाते हैं। यह मुफ़्त है और पूरी तरह आपकी मर्ज़ी पर है।',
   'p.rateBtn': 'DinoLearn को रेट करें',
-  'p.rateAsk': 'क्या आपको DinoLearn पसंद है?',
-  'p.rateLater': 'बाद में',
-  'p.rateNever': 'दोबारा न पूछें',
 };
 
 export default hi;

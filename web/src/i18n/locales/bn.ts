@@ -559,9 +559,6 @@ const bn: Catalog = {
   'p.yourOpinion': 'আপনার মতামত',
   'p.rateHelp': 'DinoLearn কি আপনার ভালো লাগছে? স্টোরে একটি রেটিং বা ছোট রিভিউ অন্য অভিভাবকদের এটি খুঁজে পেতে সাহায্য করে। এটি বিনামূল্যে এবং সম্পূর্ণ আপনার ইচ্ছার উপর নির্ভর করে।',
   'p.rateBtn': 'DinoLearn রেট করুন',
-  'p.rateAsk': 'DinoLearn কি আপনার ভালো লাগছে?',
-  'p.rateLater': 'পরে',
-  'p.rateNever': 'আর জিজ্ঞাসা করবেন না',
 };
 
 export default bn;

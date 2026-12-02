@@ -558,9 +558,6 @@ const zh: Catalog = {
   'p.yourOpinion': '您的评价',
   'p.rateHelp': '喜欢 DinoLearn 吗？在应用商店留下评分或简短评价，可以帮助其他家长找到它。完全免费，自愿参与。',
   'p.rateBtn': '给 DinoLearn 评分',
-  'p.rateAsk': '喜欢 DinoLearn 吗？',
-  'p.rateLater': '以后再说',
-  'p.rateNever': '不再提醒',
 };
 
 export default zh;

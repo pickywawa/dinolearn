@@ -1,0 +1,2 @@
+• Removed the automatic review invitation
+• New settings for the dino voice's speed and pitch
