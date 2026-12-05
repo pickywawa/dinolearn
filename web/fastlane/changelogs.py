@@ -12,6 +12,28 @@ VERSION = json.load(open(os.path.join(HERE, '..', 'package.json')))['version']
 
 # Pour chaque langue : les nouveautés, puis la ligne du micro (seulement là où il y a des jeux à voix haute).
 NOTES = {
+  '0.28.2': {
+    'fr': (["Espace parents : un calcul d'adulte avant d'ouvrir la page d'avis"], ''),
+    'en': (["Parents' area: a grown-up question before opening the rating page"], ''),
+    'es': (['Zona para padres: una pregunta para adultos antes de abrir la página de opiniones'], ''),
+    'it': (['Area genitori: una domanda per adulti prima di aprire la pagina delle recensioni'], ''),
+    'de': (['Elternbereich: eine Erwachsenenfrage vor dem Öffnen der Bewertungsseite'], ''),
+    'pt': (['Área dos pais: uma pergunta para adultos antes de abrir a página de avaliação'], ''),
+    'ru': (['Раздел для родителей: вопрос для взрослых перед открытием страницы отзывов'], ''),
+    'zh': (['家长区：打开评价页面前需回答一道成人问题'], ''),
+    'hi': (['अभिभावक क्षेत्र: समीक्षा पृष्ठ खोलने से पहले बड़ों के लिए एक सवाल'], ''),
+    'ar': (['ركن الأهل: سؤال للكبار قبل فتح صفحة التقييم'], ''),
+    'ur': (['والدین کا حصہ: رائے کا صفحہ کھولنے سے پہلے بڑوں کے لیے ایک سوال'], ''),
+    'bn': (['অভিভাবক অংশ: রিভিউ পাতা খোলার আগে বড়দের জন্য একটি প্রশ্ন'], ''),
+    'id': (['Area orang tua: pertanyaan untuk orang dewasa sebelum membuka halaman ulasan'], ''),
+    'vi': (['Khu vực phụ huynh: một câu hỏi cho người lớn trước khi mở trang đánh giá'], ''),
+    'tr': (['Ebeveyn alanı: yorum sayfası açılmadan önce yetişkin sorusu'], ''),
+    'fa': (['بخش والدین: پرسشی برای بزرگسالان پیش از باز شدن صفحه نظر'], ''),
+    'pl': (['Strefa rodzica: pytanie dla dorosłych przed otwarciem strony opinii'], ''),
+    'uk': (['Розділ для батьків: запитання для дорослих перед сторінкою відгуків'], ''),
+    'ne': (['अभिभावक क्षेत्र: समीक्षा पृष्ठ खोल्नुअघि ठूलाका लागि एउटा प्रश्न'], ''),
+    'ko': (['부모 공간: 리뷰 페이지를 열기 전에 어른용 문제'], ''),
+  },
   '0.28.1': {
     'fr': (["L'invitation automatique à donner un avis est supprimée", 'Réglage de la vitesse et des aigus de la voix du dino'], ''),
     'en': (['Removed the automatic review invitation', "New settings for the dino voice's speed and pitch"], ''),

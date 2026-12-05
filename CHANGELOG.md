@@ -2,6 +2,11 @@
 
 Les nouveautés de chaque version de DinoLearn (en français). Les fichiers à télécharger sont sur la page des [releases](https://github.com/pickywawa/dinolearn/releases).
 
+## DinoLearn 0.28.2 — Catégorie Enfants
+
+- Espace parents : un **calcul d'adulte** est demandé avant d'ouvrir la page d'avis du store (contrôle parental exigé par la catégorie Enfants d'Apple).
+- Politique de confidentialité mise à jour.
+
 ## DinoLearn 0.28.1 — Plus d'invitation automatique à l'avis
 
 - L'**invitation à donner son avis** qui s'ouvrait dans l'espace parents après un temps de jeu est **supprimée** (règle 5.6.1 d'Apple). Le bouton « Donner mon avis » reste dans les Réglages.

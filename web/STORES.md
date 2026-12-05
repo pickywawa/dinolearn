@@ -45,7 +45,11 @@ Ce qu'il faut savoir et répondre pour publier DinoLearn. L'appli ne contient ni
 
 ## App Store
 
-- Catégorie : **Enfants**, tranches *5 ans et moins* et *6 à 8 ans* (ou *Éducation*, sans la catégorie Enfants).
+- Catégorie : *Éducation*, avec **Made for Kids**, une seule tranche d'âge : *5 ans et moins*. Une fois acceptée, les versions suivantes doivent continuer à respecter les règles Enfants (règle 1.3).
+- Contrôle parental : l'espace parents demande le code, et tout lien qui sort de l'appli demande en plus un calcul d'adulte.
+- À ajouter aux notes de revue :
+
+> This version is submitted to the Kids category (5 and under). No third-party advertising or analytics, no purchases, no account. The only link leaving the app is "Rate DinoLearn" (parents' area > Settings): it requires the parent code, then a multiplication for grown-ups. The only network requests download voice and speech recognition files (huggingface.co, github.io); no information about the child or the device is sent by the app.
 - Confidentialité de l'appli (« étiquette nutritionnelle ») : **Aucune donnée collectée**.
 - Achats intégrés : aucun. Connexion : aucune.
 - Fiches (nom, sous-titre, description, mots-clés) : `python3 fastlane/appstore.py` → `fastlane/metadata/ios/<langue>/`. Apple n'a pas de fiche pour l'ourdou, le persan ni le népalais (anglais par défaut).

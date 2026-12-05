@@ -214,18 +214,26 @@ export async function createParentCode(title: string, help: string, cancel?: str
   return true;
 }
 
-/** Code oublié : un calcul d'adulte, puis un nouveau code. */
-async function forgotten(): Promise<boolean> {
+/**
+ * Contrôle parental : un calcul d'adulte, tiré au hasard. Demandé avant un lien qui sort de
+ * l'appli (catégorie Enfants d'Apple) et pour refaire un code oublié.
+ */
+export async function adultGate(title: string): Promise<boolean> {
   const a = 12 + Math.floor(Math.random() * 8);
   const b = 6 + Math.floor(Math.random() * 4);
   const answer = String(a * b).padStart(3, '0');
   const ok = await pad({
-    title: T('forgot', 'Code oublié ?'),
+    title,
     help: T('adultQuestion', 'Question pour un adulte : combien font {a} × {b} ? (3 chiffres)', { a, b }),
     digits: 3,
     cancel: T('cancel', 'Annuler'),
   }, (v) => (v === answer ? true : T('wrongAnswer', 'Ce n\'est pas ça.')));
-  if (ok === null) return false;
+  return ok !== null;
+}
+
+/** Code oublié : le calcul d'adulte, puis un nouveau code. */
+async function forgotten(): Promise<boolean> {
+  if (!await adultGate(T('forgot', 'Code oublié ?'))) return false;
   return createParentCode(T('newCode', 'Nouveau code parent'), T('newCodeHelp', 'Choisissez un nouveau code à 4 chiffres.'), T('cancel', 'Annuler'));
 }
 

@@ -8,7 +8,7 @@ import { Sfx } from '../core/sfx';
 import { BALANCE } from '../domain/balance';
 import { baseLevel } from '../domain/difficulty';
 import { mulberry32 } from '../domain/models';
-import { NIGHT_CHOICES, childForm, countryChoices, createParentCode } from './pin';
+import { NIGHT_CHOICES, adultGate, childForm, countryChoices, createParentCode } from './pin';
 import { VOICE_PACKS, askMicPermission, ears, voiceSupported } from '../core/ears';
 import { PRINT_KINDS, printKind } from '../print/catalog';
 import { openPrintView, thumbnail } from './printView';
@@ -662,7 +662,10 @@ export function openParents(onClose: () => void) {
   function reviewSection() {
     if (!canReview()) return '';
     const rate = el('button', { type: 'button', class: 'primary' }, T('rateBtn', 'Donner mon avis'));
-    rate.addEventListener('click', () => void openReview());
+    // Le lien sort de l'appli : un calcul d'adulte d'abord.
+    rate.addEventListener('click', async () => {
+      if (await adultGate(T('rateBtn', 'Donner mon avis'))) await openReview();
+    });
     return el('section', {},
       el('h2', {}, T('yourOpinion', 'Votre avis')),
       el('p', { class: 'help' }, T('rateHelp', 'DinoLearn vous plaît ? Une note ou un petit avis sur le store aide d\'autres parents à le trouver. C\'est gratuit et entièrement libre.')),
