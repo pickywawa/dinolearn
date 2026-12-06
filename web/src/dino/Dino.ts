@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import * as THREE from 'three';
 import { app } from '../core/app';
 import { Sfx } from '../core/sfx';
-import { Accessories } from '../dino3d/accessories';
+import { Gear } from '../dino3d/gear';
 import { createDino } from '../dino3d/model';
 import { DinoRig, type Mouth, type Pose } from '../dino3d/rig';
 import { Stage } from '../dino3d/stage';
@@ -11,7 +11,7 @@ export type DinoReaction =
   | 'happy' | 'cheer' | 'dance' | 'oops' | 'think' | 'eat' | 'levelUp' | 'tickle'
   | 'wave' | 'spin' | 'yawn' | 'roar' | 'lookAround' | 'hop'
   | 'growl' | 'beg' | 'gape'
-  | 'celebrate' | 'clap' | 'fistPump' | 'wink' | 'nodYes' | 'sad' | 'surprised' | 'march';
+  | 'celebrate' | 'clap' | 'fistPump' | 'wink' | 'nodYes' | 'sad' | 'surprised' | 'march' | 'hatch';
 
 /** Petites animations jouées au hasard quand le dino attend. */
 const IDLE_FUN: DinoReaction[] = ['wave', 'yawn', 'lookAround', 'hop', 'spin', 'wink', 'march', 'clap', 'surprised'];
@@ -20,7 +20,7 @@ const IDLE_FUN: DinoReaction[] = ['wave', 'yawn', 'lookAround', 'hop', 'spin', '
 const CLIPS: Record<DinoReaction, string> = {
   happy: 'happy', cheer: 'cheer', dance: 'dance', oops: 'oops', think: 'think', eat: 'eat', levelUp: 'levelUp',
   tickle: 'tickle', wave: 'wave', spin: 'spin', yawn: 'yawn', roar: 'roar', lookAround: 'lookAround', hop: 'hop',
-  growl: 'growl', beg: 'beg', gape: 'gape', celebrate: 'celebrate', clap: 'clap',
+  growl: 'growl', beg: 'beg', gape: 'gape', celebrate: 'celebrate', clap: 'clap', hatch: 'hatch',
   fistPump: 'fistPump', wink: 'wink', nodYes: 'yes', sad: 'sad', surprised: 'surprised', march: 'march',
 };
 
@@ -65,7 +65,7 @@ export class Dino extends Phaser.GameObjects.Container {
   private px: number;
   private feet: { x: number; y: number };
   private shadow: THREE.Mesh;
-  private wear: Accessories;
+  private wear: Gear;
   private bellyFill: number | null = null;
   private talkTimer?: Phaser.Time.TimerEvent;
   private wordSync = false;
@@ -96,7 +96,7 @@ export class Dino extends Phaser.GameObjects.Container {
     const model = createDino(color);
     this.rig = new DinoRig(model);
     this.stage.scene.add(this.rig.pivot);
-    this.wear = new Accessories(model);
+    this.wear = new Gear(model);
     this.shadow = this.makeShadow();
     this.stage.scene.add(this.shadow);
     // Le sol reçoit la vraie ombre du dino (en plus de la tache douce).

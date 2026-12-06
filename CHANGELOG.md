@@ -7,6 +7,13 @@ Les nouveautés de chaque version de DinoLearn (en français). Les fichiers à t
 - Espace parents : un **calcul d'adulte** est demandé avant d'ouvrir la page d'avis du store (contrôle parental exigé par la catégorie Enfants d'Apple).
 - Politique de confidentialité mise à jour.
 
+## DinoLearn 0.29.0 — Panier 3D et habits du dino refaits
+
+- **Panier de fruits en 3D** (accueil et fin de série) : les fruits gagnés tombent dans le panier, puis le dino les avale à la file, d'une seule mastication.
+- **Habits et accessoires du dino refaits en 3D**, à ses mesures : ils suivent toutes ses animations et s'ajustent mieux.
+- **Images synchronisées avec la voix** à l'accueil : chaque image apparaît au moment où le dino en parle.
+- **Réponse plus courte** quand l'enfant trouve du premier coup (« Combien ? » : le dino dit juste le nombre), et le dino n'invite plus à le toucher une fois que l'enfant a appris qu'il peut réécouter une consigne.
+
 ## DinoLearn 0.28.1 — Plus d'invitation automatique à l'avis
 
 - L'**invitation à donner son avis** qui s'ouvrait dans l'espace parents après un temps de jeu est **supprimée** (règle 5.6.1 d'Apple). Le bouton « Donner mon avis » reste dans les Réglages.

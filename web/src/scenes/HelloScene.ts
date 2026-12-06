@@ -12,7 +12,9 @@ import { ears, packInstalled, voiceSupported } from '../core/ears';
 import { Music } from '../core/music';
 import { Sfx } from '../core/sfx';
 import { loadFrench } from '../core/voicePrep';
-import { foodImage, FRUITS } from '../domain/models';
+import { FRUITS } from '../domain/models';
+import { Basket3D, BASKET_WIDTH } from '../dino3d/basket';
+import { Prop3D } from '../dino3d/prop';
 import { AGE_GRAMMAR, Heard, findAge, findName, nameGrammar } from '../domain/speech';
 import { Dino } from '../dino/Dino';
 import { DINO_COLORS } from '../dino/parts';
@@ -21,7 +23,9 @@ import { safeArea } from '../ui/safeArea';
 import { MicButton } from '../ui/MicButton';
 import { firstLaunchSetup } from '../ui/pin';
 import { growthFactor, unit } from '../ui/scenery';
-import { BaseScene } from './BaseScene';
+import { BaseScene, SceneLeft } from './BaseScene';
+import { WORDS } from '../core/voice';
+import { iconCues } from '../ui/cues';
 
 /**
  * La suite de l'éclosion, jouée sur la même page que l'œuf (StartScene en hérite) : le bébé
@@ -131,7 +135,7 @@ export abstract class HelloScene extends BaseScene {
   }
 
   private async present() {
-    const { width: W, height: H } = this.scale;
+    const { height: H } = this.scale;
     const u = unit(this);
     const baseScale = this.dino.scale;
     this.skipping = false;
@@ -150,38 +154,35 @@ export abstract class HelloScene extends BaseScene {
 
       // Les jeux : des bulles qui apparaissent autour du dino.
       this.dino.react('cheer');
-      this.popIcons(['lion', 'shapes', 'letters', 'numbers', secondFlag()], H * 0.24);
-      await this.say('hello.4');
+      await this.sayWithIcons('hello.4', ['lion', 'shapes', 'letters', 'numbers', secondFlag()], H * 0.24);
       this.clearShown();
       if (!go()) return;
 
-      // Les fruits gagnés tombent dans le panier…
-      const basket = this.add.image(W * 0.78, H * 0.62, 'ui-basket');
-      basket.setScale((u * 0.22) / basket.width);
-      this.shown.push(basket);
-      const fruits = FRUITS.slice(0, 5).map((food, i) => {
-        const fruit = this.add.image(basket.x + (i - 2) * u * 0.035, -u * 0.1, foodImage(food));
-        fruit.setScale((u * 0.08) / fruit.width);
-        // Un seul « pop », quand le premier fruit arrive.
-        this.tweens.add({ targets: fruit, y: basket.y - u * 0.07 - (i % 2) * u * 0.03, duration: 600, delay: i * 180, ease: 'Bounce.easeOut',
-          onComplete: () => i === 0 && Sfx.play('pop') });
-        this.shown.push(fruit);
-        return fruit;
-      });
+      // Les fruits gagnés tombent dans le panier (en 3D, comme en fin de série)…
+      // Posé sur la motte, à côté du dino : les fruits sautent du panier jusqu'à sa bouche
+      // (la vue 3D du panier est large pour qu'ils restent dedans tout le trajet).
+      const size = u * 0.21;
+      const prop = new Prop3D(this, this.dino.x + u * 0.29, this.dino.y, { unitPx: size / BASKET_WIDTH, width: 7, height: 5, below: 0.3 });
+      prop.image.setDepth(10);
+      const basket = new Basket3D(prop.stage.scene);
+      basket.appear();
+      prop.onUpdate = (dt) => basket.update(dt);
+      this.shown.push(prop.image);
+      const foods = FRUITS.slice(0, 5);
+      foods.forEach((food, i) => basket.drop(food, i, 0.3 + i * 0.15));
+      // Un seul « pop », quand le premier fruit arrive.
+      this.time.delayedCall(700, () => Sfx.play('pop'));
       await this.say('hello.5');
       if (!go()) return;
 
-      // … puis le dino les mange (un seul bruit de mastication) et grandit.
+      // … puis le dino les avale à la file (une seule mastication, un seul bruit) et grandit.
       const mouth = this.dino.mouthWorldPoint();
+      const target = prop.pointAt(mouth.x, mouth.y, 0.3);
       Sfx.play('chomp');
-      for (const fruit of fruits) {
-        await new Promise<void>((resolve) => this.tweens.add({
-          targets: fruit, x: mouth.x, y: mouth.y, scale: fruit.scale * 0.4, duration: 260, ease: 'Quad.easeIn',
-          onComplete: () => resolve(),
-        }));
-        fruit.setVisible(false);
-        this.dino.react('eat');
-        await this.wait(160);
+      this.dino.react('eat');
+      for (let i = 0; i < foods.length; i++) {
+        basket.take(i, target, 0.26);
+        await this.wait(260);
         if (!go()) return;
       }
       void this.say('hello.6');
@@ -195,8 +196,7 @@ export abstract class HelloScene extends BaseScene {
 
       // Les récompenses.
       this.dino.react('spin');
-      this.popIcons(['ui-gift', 'ui-star', 'ui-envelope'], H * 0.24);
-      await this.say('hello.7');
+      await this.sayWithIcons('hello.7', ['ui-gift', 'ui-star', 'ui-envelope'], H * 0.24);
       this.clearShown();
       if (!go()) return;
 
@@ -226,24 +226,60 @@ export abstract class HelloScene extends BaseScene {
     await this.wait(200);
   }
 
+  /**
+   * Dit une réplique qui énumère des choses (« les animaux, les formes, les lettres… ») et fait
+   * apparaître chaque image au moment où le dino en parle : la voix signale chaque mot, on compte.
+   */
+  private async sayWithIcons(group: string, keys: string[], y: number) {
+    const text = app.voice.lines.pick(group);
+    const cues = iconCues(text, keys.length);
+    const pop = this.popIcons(keys, y);
+    let word = 0;
+    let shown = 0;
+    const showUpTo = (n: number) => { while (shown < Math.min(n, keys.length)) pop(shown++); };
+    const stop = app.voice.onBoundary(() => {
+      word++;
+      showUpTo(cues.filter((c) => c < word).length);
+    });
+    // Voix sans repère de mots (certains téléphones) : on se cale sur une durée estimée.
+    const fallback = this.time.delayedCall(1500, () => {
+      if (word > 0) return;
+      const total = (text.match(WORDS) ?? []).length || 1;
+      cues.forEach((c, i) => this.time.delayedCall(Math.max(0, (c / total) * text.length * 70 - 1500), () => showUpTo(i + 1)));
+    });
+    try {
+      // Le texte exact dont on a compté les mots (pas une autre variante tirée au hasard).
+      await app.voice.say([{ text, lang: lang() }]);
+    } finally {
+      stop();
+      fallback.remove();
+      showUpTo(keys.length);
+    }
+    if (!this.alive) throw new SceneLeft();
+  }
+
+  /** Prépare les images (cachées) ; renvoie la fonction qui fait apparaître l'image `i`. */
   private popIcons(keys: string[], y: number) {
     const { width: W } = this.scale;
     const u = unit(this);
     const step = Math.min(W * 0.9 / keys.length, u * 0.2);
-    keys.forEach((key, i) => {
+    const icons = keys.map((key, i) => {
       const x = W / 2 + (i - (keys.length - 1) / 2) * step;
-      const disc = this.add.circle(x, y, step * 0.42, 0xffffff, 0.9).setStrokeStyle(4, 0xffd23f);
+      const disc = this.add.circle(x, y, step * 0.42, 0xffffff, 0.9).setStrokeStyle(4, 0xffd23f).setScale(0);
       const img = this.add.image(x, y, key);
       const scale = (step * 0.6) / Math.max(img.width, img.height);
-      for (const obj of [disc, img]) {
-        const final = obj === img ? scale : 1;
-        obj.setScale(0);
-        this.tweens.add({ targets: obj, scale: final, duration: 400, delay: i * 350, ease: 'Back.easeOut',
-          onStart: () => obj === img && Sfx.play('pop') });
-      }
-      this.tweens.add({ targets: img, angle: { from: -6, to: 6 }, duration: 700, yoyo: true, repeat: -1, delay: i * 350 });
+      img.setScale(0);
       this.shown.push(disc, img);
+      return { disc, img, scale };
     });
+    return (i: number) => {
+      const { disc, img, scale } = icons[i];
+      if (!img.active) return;
+      Sfx.play('pop');
+      this.tweens.add({ targets: disc, scale: 1, duration: 400, ease: 'Back.easeOut' });
+      this.tweens.add({ targets: img, scale, duration: 400, ease: 'Back.easeOut' });
+      this.tweens.add({ targets: img, angle: { from: -6, to: 6 }, duration: 700, yoyo: true, repeat: -1 });
+    };
   }
 
   private clearShown() {
@@ -341,3 +377,4 @@ export abstract class HelloScene extends BaseScene {
     return undefined;
   }
 }
+

@@ -425,15 +425,24 @@ export class GameScene extends BaseScene {
 
   private repeatPrompt() {
     if (this.phase !== 'asking') return;
+    // C'est appris : on n'invitera plus à toucher le dino.
+    app.progress.markDinoTouched();
     this.guide.hide();
     this.dino.react('think');
     void app.voice.say(this.currentPrompt());
     this.armReminders();
   }
 
-  /** Renforcement après la bonne réponse ; pour « Combien ? », les bons fruits sautent un par un. */
-  private async reinforce() {
+  /**
+   * Renforcement après la bonne réponse ; pour « Combien ? », les bons fruits sautent un par un.
+   * `quick` (trouvé du premier coup) : la version courte si le jeu en a une (pas besoin de recompter).
+   */
+  private async reinforce(quick = false) {
     const item = this.series.current;
+    if (quick && item.reinforceQuick) {
+      await app.voice.say(item.reinforceQuick);
+      return;
+    }
     this.counted.forEach((obj, i) => this.tweens.add({
       targets: obj, y: '-=18', duration: 160, yoyo: true, delay: 300 + i * 520,
     }));
@@ -465,7 +474,9 @@ export class GameScene extends BaseScene {
           await app.voice.say(this.shortPrompt());
           // L'enfant hésite : un indice.
           if (this.phase === 'asking') await this.giveHint();
-          if (!this.replayExplained && this.phase === 'asking') {
+          // Tant que l'enfant n'a jamais touché le dino, on le lui propose à chaque hésitation
+          // (sinon une seule fois par série).
+          if ((!this.replayExplained || !app.progress.dinoTouched) && this.phase === 'asking') {
             this.replayExplained = true;
             this.dino.react('happy');
             this.guide.tap({ x: this.dino.x, y: this.dino.y - this.dino.scale * Dino.HEIGHT * 0.6 });
@@ -545,7 +556,7 @@ export class GameScene extends BaseScene {
       else if (outcome.streak === 5) await this.say('streak5');
       else if (!outcome.firstTry) await this.say('correct_after_try');
       else if (app.rng() < 0.35) await this.say('correct');
-      await this.reinforce();
+      await this.reinforce(outcome.firstTry);
       if (!this.alive) return;
       await this.wait(250);
       this.series.next();

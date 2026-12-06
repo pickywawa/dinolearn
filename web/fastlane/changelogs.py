@@ -12,6 +12,28 @@ VERSION = json.load(open(os.path.join(HERE, '..', 'package.json')))['version']
 
 # Pour chaque langue : les nouveautés, puis la ligne du micro (seulement là où il y a des jeux à voix haute).
 NOTES = {
+  '0.29.0': {
+    'fr': (['Panier de fruits en 3D : les fruits y tombent, puis le dino les avale à la file', 'Habits et accessoires du dino refaits en 3D, mieux ajustés', "Les images apparaissent quand le dino en parle ; réponse plus courte quand on trouve du premier coup"], ''),
+    'en': (['3D fruit basket: the fruit drops in, then the dino swallows it one after another', "The dino's clothes and accessories redrawn in 3D, with a better fit", 'Pictures appear as the dino mentions them; a shorter reply when you get it right first time'], ''),
+    'es': (['Cesta de frutas en 3D: la fruta cae y el dino se la traga una tras otra', 'Ropa y accesorios del dino rehechos en 3D, mejor ajustados', 'Las imágenes aparecen cuando el dino las nombra; respuesta más corta si aciertas a la primera'], ''),
+    'it': (['Cesto di frutta in 3D: la frutta cade dentro e il dino la ingoia una dopo l\'altra', 'Vestiti e accessori del dino rifatti in 3D, più aderenti', 'Le immagini appaiono quando il dino le nomina; risposta più breve se indovini al primo colpo'], ''),
+    'de': (['Obstkorb in 3D: Das Obst fällt hinein, dann schluckt es der Dino nacheinander', 'Kleidung und Zubehör des Dinos in 3D neu gezeichnet, besser angepasst', 'Bilder erscheinen, wenn der Dino sie nennt; kürzere Antwort, wenn es gleich klappt'], ''),
+    'pt': (['Cesta de frutas em 3D: as frutas caem e o dino as engole uma após a outra', 'Roupas e acessórios do dino refeitos em 3D, com melhor ajuste', 'As imagens aparecem quando o dino as menciona; resposta mais curta quando acerta de primeira'], ''),
+    'ru': (['Корзина с фруктами в 3D: фрукты падают в неё, а динозавр глотает их один за другим', 'Одежда и аксессуары динозавра заново нарисованы в 3D и сидят лучше', 'Картинки появляются, когда динозавр о них говорит; ответ короче, если угадали с первого раза'], ''),
+    'zh': (['3D 水果篮：水果落进篮子，小恐龙一个接一个吞下', '小恐龙的衣服和配饰重新用 3D 绘制，更合身', '小恐龙提到图片时图片才出现；一次答对时回答更简短'], ''),
+    'hi': (['3D फलों की टोकरी: फल टोकरी में गिरते हैं और डिनो उन्हें एक-एक करके निगलता है', 'डिनो के कपड़े और सामान 3D में दोबारा बनाए गए, बेहतर फिटिंग', 'डिनो जिस चीज़ का नाम ले, तस्वीर तभी दिखती है; पहली बार सही होने पर छोटा जवाब'], ''),
+    'ar': (['سلة فواكه ثلاثية الأبعاد: تسقط الفواكه فيها ثم يبتلعها الديناصور واحدة تلو الأخرى', 'ملابس الديناصور وإكسسواراته أُعيد رسمها بالأبعاد الثلاثة وبمقاس أفضل', 'تظهر الصور عندما يذكرها الديناصور؛ ردّ أقصر عند الإجابة الصحيحة من أول مرة'], ''),
+    'ur': (['تھری ڈی پھلوں کی ٹوکری: پھل اس میں گرتے ہیں اور ڈینو انہیں ایک کے بعد ایک نگل لیتا ہے', 'ڈینو کے کپڑے اور لوازمات تھری ڈی میں دوبارہ بنائے گئے، بہتر فٹنگ کے ساتھ', 'ڈینو جس چیز کا نام لے اس کی تصویر تبھی آتی ہے؛ پہلی بار درست ہونے پر مختصر جواب'], ''),
+    'bn': (['থ্রিডি ফলের ঝুড়ি: ফল ঝুড়িতে পড়ে, তারপর ডিনো একে একে গিলে ফেলে', 'ডিনোর পোশাক ও সাজসরঞ্জাম থ্রিডিতে নতুন করে আঁকা, আরও ভালো মাপের', 'ডিনো যার কথা বলে তার ছবি তখনই আসে; প্রথমবার ঠিক হলে ছোট উত্তর'], ''),
+    'id': (['Keranjang buah 3D: buah jatuh ke dalamnya, lalu dino menelannya satu per satu', 'Pakaian dan aksesori dino digambar ulang dalam 3D, lebih pas', 'Gambar muncul saat dino menyebutnya; jawaban lebih singkat jika benar pada percobaan pertama'], ''),
+    'vi': (['Giỏ trái cây 3D: trái cây rơi vào giỏ, rồi khủng long nuốt từng quả một', 'Quần áo và phụ kiện của khủng long được vẽ lại bằng 3D, vừa vặn hơn', 'Hình ảnh hiện ra khi khủng long nhắc tới; trả lời ngắn hơn khi đúng ngay lần đầu'], ''),
+    'tr': (['3B meyve sepeti: meyveler sepete düşer, dino da hepsini art arda yutar', 'Dino\'nun kıyafetleri ve aksesuarları 3B olarak yeniden çizildi, daha iyi oturuyor', 'Dino söyledikçe resimler belirir; ilk seferde bilince daha kısa yanıt'], ''),
+    'fa': (['سبد میوه سه‌بعدی: میوه‌ها در سبد می‌افتند و دایناسور یکی‌یکی آن‌ها را می‌بلعد', 'لباس‌ها و وسایل دایناسور دوباره سه‌بعدی طراحی شد و بهتر می‌نشیند', 'تصویرها وقتی دایناسور از آن‌ها می‌گوید ظاهر می‌شوند؛ پاسخ کوتاه‌تر وقتی بار اول درست بگویید'], ''),
+    'pl': (['Kosz z owocami w 3D: owoce wpadają do środka, a dino połyka je jeden po drugim', 'Ubrania i dodatki dino narysowane od nowa w 3D, lepiej dopasowane', 'Obrazki pojawiają się, gdy dino o nich mówi; krótsza odpowiedź, gdy uda się za pierwszym razem'], ''),
+    'uk': (['Кошик із фруктами в 3D: фрукти падають у нього, а динозавр ковтає їх один за одним', 'Одяг і аксесуари динозавра перемальовано в 3D, вони сидять краще', 'Картинки з’являються, коли динозавр про них говорить; коротша відповідь, коли вгадано з першого разу'], ''),
+    'ne': (['३डी फलफूलको टोकरी: फल टोकरीमा खस्छन् र डिनोले एकपछि अर्को निल्छ', 'डिनोका लुगा र सामान ३डीमा नयाँ बनाइए, राम्रोसँग मिल्ने', 'डिनोले नाम लिँदा तस्बिर देखिन्छ; पहिलो पटकमै सही हुँदा छोटो जवाफ'], ''),
+    'ko': (['3D 과일 바구니: 과일이 바구니에 떨어지면 공룡이 하나씩 삼켜요', '공룡의 옷과 소품을 3D로 다시 그려 더 잘 맞아요', '공룡이 말할 때 그림이 나타나요; 한 번에 맞히면 더 짧게 대답해요'], ''),
+  },
   '0.28.2': {
     'fr': (["Espace parents : un calcul d'adulte avant d'ouvrir la page d'avis"], ''),
     'en': (["Parents' area: a grown-up question before opening the rating page"], ''),

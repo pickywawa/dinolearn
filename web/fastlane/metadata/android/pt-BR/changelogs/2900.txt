@@ -1,0 +1,3 @@
+• Cesta de frutas em 3D: as frutas caem e o dino as engole uma após a outra
+• Roupas e acessórios do dino refeitos em 3D, com melhor ajuste
+• As imagens aparecem quando o dino as menciona; resposta mais curta quando acerta de primeira

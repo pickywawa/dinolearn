@@ -6,10 +6,11 @@ import { Leftover } from '../core/progress';
 import { SeriesResult } from '../core/series';
 import { vibrate } from '../core/haptics';
 import { Sfx } from '../core/sfx';
-import { foodImage } from '../domain/models';
 import { feed, growthProgress } from '../domain/progression';
 import { foodXp } from '../domain/rewards';
 import { Dino, DinoReaction } from '../dino/Dino';
+import { Basket3D, BASKET_WIDTH } from '../dino3d/basket';
+import { Prop3D } from '../dino3d/prop';
 import { arrowTexture, candyButton, card, INK, label, ribbonBanner, setHighlight, starTexture } from '../ui/kit';
 import { Guide } from '../ui/Guide';
 import { goTo, exitButton, unit } from '../ui/scenery';
@@ -35,16 +36,21 @@ export interface EndData {
 }
 
 /**
- * Fin de série : étoiles, puis les fruits gagnés tombent dans un panier.
- * L'enfant donne tout le panier au dino d'un seul geste (toucher ou glisser) ;
- * le dino mange les fruits un par un et sa jauge de croissance se remplit.
+ * Fin de série : étoiles, puis les fruits gagnés tombent dans un panier en 3D
+ * (un modèle par fruit). L'enfant donne tout le panier au dino d'un seul geste
+ * (toucher ou glisser) ; le dino avale les fruits à la file, d'une seule
+ * mastication, et sa jauge de croissance se remplit.
  */
 export class EndScene extends BaseScene {
   private dino!: Dino;
   private guide!: Guide;
-  private basket?: Phaser.GameObjects.Container;
+  /** L'image du panier 3D ; son point d'attache est le dessous du panier. */
+  private basket?: Prop3D;
+  private basket3d?: Basket3D;
   private basketHome = new Phaser.Math.Vector2();
-  private fruits: { leftover: Leftover; img: Phaser.GameObjects.Image }[] = [];
+  /** Taille du panier à l'écran. */
+  private basketSize = 0;
+  private fruits: { leftover: Leftover; slot: number }[] = [];
   private again!: Phaser.GameObjects.Container;
   private feeding = false;
   private eatenCount = 0;
@@ -127,36 +133,38 @@ export class EndScene extends BaseScene {
   /** Le panier, rempli des fruits qui y tombent un par un. Toucher ou glisser = tout donner. */
   private makeBasket(foods: Leftover[], x: number, y: number) {
     const u = unit(this);
-    const basket = this.add.container(x, y).setDepth(10);
-    const img = this.add.image(0, 0, 'ui-basket');
-    const size = u * 0.3;
-    img.setScale(size / img.width);
-    basket.add(img);
+    const size = this.basketSize = u * 0.3;
+    // La vue est large : les fruits y tombent de haut, puis sautent jusqu'à la bouche du dino.
+    const prop = new Prop3D(this, x, y + size * 0.3, { unitPx: size / BASKET_WIDTH, width: 4.4, height: 3.4, below: 0.3 });
+    prop.image.setDepth(10);
+    const basket = new Basket3D(prop.stage.scene);
+    basket.appear();
+    prop.onUpdate = (dt) => basket.update(dt);
     foods.forEach((leftover, i) => {
-      const fruit = this.add.image(0, -u * 0.6, foodImage(leftover.food));
-      fruit.setScale((u * 0.1) / fruit.width);
-      // Les fruits s'empilent et dépassent bien du panier.
-      const col = i % 5;
-      const row = Math.floor(i / 5);
-      const tx = (col - 2) * u * 0.05 + (row % 2) * u * 0.025;
-      const ty = -size * 0.3 - row * u * 0.065;
-      basket.addAt(fruit, 0);
-      this.tweens.add({ targets: fruit, x: tx, y: ty, duration: 500, delay: i * 120, ease: 'Bounce.easeOut' });
-      this.fruits.push({ leftover, img: fruit });
+      basket.drop(leftover.food, i, 0.3 + i * 0.12);
+      this.fruits.push({ leftover, slot: i });
     });
-    basket.setSize(size, size).setInteractive({ draggable: true, useHandCursor: true });
-    this.basket = basket;
-    this.basketHome.set(x, y);
-    basket.on('dragstart', () => { this.guide.hide(); this.clearIdle(); });
-    basket.on('drag', (_p: Phaser.Input.Pointer, dx: number, dy: number) => basket.setPosition(dx, dy));
-    basket.on('dragend', () => this.giveBasket(false));
-    basket.on('pointerup', (p: Phaser.Input.Pointer) => {
+    const img = prop.image;
+    img.setInteractive({ hitArea: prop.hitBox(BASKET_WIDTH * 1.1, 1.3), hitAreaCallback: Phaser.Geom.Rectangle.Contains, draggable: true, useHandCursor: true });
+    this.basket = prop;
+    this.basket3d = basket;
+    this.basketHome.set(img.x, img.y);
+    img.on('dragstart', () => { this.guide.hide(); this.clearIdle(); });
+    img.on('drag', (_p: Phaser.Input.Pointer, dx: number, dy: number) => img.setPosition(dx, dy));
+    img.on('dragend', () => this.giveBasket(false));
+    img.on('pointerup', (p: Phaser.Input.Pointer) => {
       if (p.getDistance() < 12) this.giveBasket(true);
     });
   }
 
+  /** Le milieu du panier à l'écran. */
+  private basketPoint() {
+    const img = this.basket!.image;
+    return { x: img.x, y: img.y - this.basketSize * 0.3 };
+  }
+
   private showBasketHint() {
-    if (this.basket && !this.feeding) this.guide.tap(this.basket);
+    if (this.basket && !this.feeding) this.guide.tap(this.basketPoint());
   }
 
   /**
@@ -172,7 +180,7 @@ export class EndScene extends BaseScene {
         Sfx.play('rumble');
         vibrate(400);
       }
-      if (ask.look) this.dino.pointAt(this.basket.x, this.basket.y);
+      if (ask.look) this.dino.pointAt(this.basketPoint().x, this.basketPoint().y);
       this.showBasketHint();
       await this.say(ask.line);
       this.armFeedReminder(step + 1);
@@ -193,12 +201,13 @@ export class EndScene extends BaseScene {
     await this.say('tummy');
   }
 
-  /** Le panier vient à la bouche du dino, qui mange les fruits un par un. */
+  /** Le panier vient près de la bouche du dino, qui avale les fruits à la file. */
   private giveBasket(tapped: boolean) {
-    const basket = this.basket;
+    const basket = this.basket?.image;
     if (!basket || this.feeding) return;
     const mouth = this.dino.mouthWorldPoint();
-    const near = Phaser.Math.Distance.Between(basket.x, basket.y, mouth.x, mouth.y) < unit(this) * 0.35;
+    const at = this.basketPoint();
+    const near = Phaser.Math.Distance.Between(at.x, at.y, mouth.x, mouth.y) < unit(this) * 0.35;
     if (!near && !tapped) {
       this.tweens.add({ targets: basket, x: this.basketHome.x, y: this.basketHome.y, duration: 300, ease: 'Back.easeOut' });
       return;
@@ -208,43 +217,48 @@ export class EndScene extends BaseScene {
     this.guide.hide();
     basket.disableInteractive();
     this.tweens.add({
-      targets: basket, x: mouth.x + unit(this) * 0.12, y: mouth.y + unit(this) * 0.16, duration: 400, ease: 'Sine.easeOut',
+      targets: basket, x: mouth.x + unit(this) * 0.2, y: mouth.y + unit(this) * 0.16 + this.basketSize * 0.3, duration: 400, ease: 'Sine.easeOut',
       onComplete: () => this.run(() => this.eatAll()),
     });
   }
 
   private async eatAll() {
+    const prop = this.basket!;
     const mouth = this.dino.mouthWorldPoint();
+    // La bouche du dino, vue depuis le monde 3D du panier (un peu en avant : les fruits passent devant l'anse).
+    const target = prop.pointAt(mouth.x, mouth.y, 0.3);
     let leveledUp = false;
     let full = false;
     const meal = [...this.fruits];
+    // Un repas vif mais doux : une seule mastication et un seul bruit pour tout le panier,
+    // les fruits sautent dans la bouche l'un derrière l'autre (au plus deux secondes en tout).
+    const pace = Phaser.Math.Clamp(1700 / meal.length, 170, 320);
     for (const [i, fruit] of meal.entries()) {
       const result = feed(app.progress.dino, fruit.leftover.xp, app.progress.xpEatenToday());
       if (result.outcome === 'full' || result.outcome === 'maxLevel') {
         full = true;
         break;
       }
-      const m = fruit.img.getWorldTransformMatrix();
-      this.basket!.remove(fruit.img);
-      fruit.img.setPosition(m.tx, m.ty).setDepth(20);
-      this.add.existing(fruit.img);
-      await new Promise<void>((resolve) => this.tweens.add({
-        targets: fruit.img, x: mouth.x, y: mouth.y, scale: fruit.img.scale * 0.4, duration: 260, ease: 'Quad.easeIn',
-        onComplete: () => resolve(),
-      }));
-      fruit.img.destroy();
+      if (i === 0) {
+        Sfx.play('chomp');
+        this.dino.react('eat');
+      }
+      this.basket3d!.take(fruit.slot, target, 0.26);
       this.fruits = this.fruits.filter((f) => f !== fruit);
       app.progress.leftovers = app.progress.leftovers.filter((l) => l !== fruit.leftover);
       app.progress.saveFeeding(result.dino, result.xpEatenToday);
       this.eatenCount++;
-      // Un seul bruit de mastication pour tout le panier (un second au milieu d'un long repas).
-      if (chewSound(i, meal.length)) Sfx.play('chomp');
-      this.dino.react('eat');
-      this.dino.setBellyFill(growthProgress(result.dino));
+      // La jauge du ventre monte quand le fruit arrive dans la bouche.
+      this.time.delayedCall(240, () => this.dino.setBellyFill(growthProgress(result.dino)));
       leveledUp ||= result.outcome === 'levelUp';
-      await this.wait(420);
+      await this.wait(pace);
     }
-    this.tweens.add({ targets: this.basket!, alpha: full ? 1 : 0, duration: 300 });
+    await this.wait(300);
+    // Le panier vide s'en va (il reste là, avec ses fruits, si le ventre est plein).
+    if (!full) {
+      this.tweens.add({ targets: prop.image, alpha: 0, duration: 300, onComplete: () => prop.destroy() });
+      this.basket = undefined;
+    }
     const eaten = Math.min(this.eatenCount, MAX_SHOWN);
     if (full) {
       this.dino.react('think');
@@ -303,6 +317,3 @@ export class EndScene extends BaseScene {
     await this.say('end.again');
   }
 }
-
-/** Bruit de mastication pendant un repas de `count` fruits : au premier, et au milieu si le repas est long. */
-export const chewSound = (index: number, count: number) => index === 0 || (count >= 5 && index === Math.floor(count / 2));

@@ -34,6 +34,8 @@ interface Data {
   seriesPlayed: number;
   lastSeriesDay?: string;
   seenTutorial: boolean;
+  /** L'enfant a déjà touché le dino pour réécouter une consigne. */
+  dinoTouched: boolean;
   /** Réglages de l'espace parents. */
   settings: Settings;
   /** Temps de jeu (ms) du jour, par jour. */
@@ -128,6 +130,7 @@ const empty = (): Data => ({
   feedLog: {},
   seriesPlayed: 0,
   seenTutorial: false,
+  dinoTouched: false,
   settings: { disabledGames: [], dailyMinutes: 15, sfx: true, music: true, nightTime: '', country: 'fr', voice: true, voicePacks: [], chooseGames: true, printOffer: true },
   playLog: {},
   bonusLog: {},
@@ -193,6 +196,8 @@ export class Progress {
   get seenTutorial() { return this.data.seenTutorial; }
 
   markTutorialSeen() { this.data.seenTutorial = true; this.save(); }
+  get dinoTouched() { return this.data.dinoTouched; }
+  markDinoTouched() { if (!this.data.dinoTouched) { this.data.dinoTouched = true; this.save(); } }
 
   /** Change directement le niveau du dino (réglage de test depuis l'accueil). */
   setDinoLevel(level: number) {

@@ -94,6 +94,8 @@ export interface BuiltQuestion {
   show?: Show;
   prompt: Speech[];
   reinforce: Speech[];
+  /** Renforcement court, quand la bonne réponse est trouvée du premier coup (pas besoin de tout reprendre). */
+  reinforceQuick?: Speech[];
   /** Indices donnés quand c'est difficile (après une erreur, ou si l'enfant hésite). */
   hints?: Speech[];
   /** Jeu à voix haute : ce que l'enfant doit dire. Les cartes servent si le micro ne l'entend pas. */
@@ -478,6 +480,8 @@ const counting: GameDef = {
           'LO-2.yes', { list: Array.from({ length: n }, (_, i) => num(i + 1)).join(', '), n: num(n) }),
         lang: lang(),
       }],
+      // Trouvé du premier coup : pas besoin de recompter, le dino dit juste le nombre.
+      reinforceQuick: [{ text: isFr() ? `Oui, ${howMany} !` : `${num(n)}!`, lang: lang() }],
       hints: [{
         text: n > 10
           ? phrase(() => 'Indice : compte d\'abord jusqu\'à dix, puis continue : onze, douze, treize…', 'LO-2.hintBig')

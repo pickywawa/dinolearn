@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vestiaire 3D — essai</title>
+    <style>
+      :root { --sky: #8fd0ff; --panel: #ffffff; --ink: #2d3354; --muted: #6b7394; --line: #dfe5f5; --on: #3d7be0; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; }
+      body { display: flex; background: var(--sky); color: var(--ink); font: 15px/1.35 system-ui, -apple-system, sans-serif; }
+      #view { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
+      canvas { height: 100%; width: auto; max-width: 100%; aspect-ratio: 680 / 800; object-fit: contain; cursor: grab; touch-action: none; }
+      #tip { position: absolute; left: 16px; bottom: 12px; color: #1d4d7a; font-weight: 600; }
+      aside { width: 340px; max-width: 46vw; background: var(--panel); overflow-y: auto; padding: 14px 16px 24px; }
+      h1 { font-size: 18px; margin: 0 0 2px; }
+      p { margin: 0 0 10px; color: var(--muted); }
+      h2 { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 16px 0 6px; }
+      .row { display: flex; flex-wrap: wrap; gap: 6px; }
+      button { font: inherit; padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+      button:hover { border-color: var(--on); }
+      button.on { background: var(--on); border-color: var(--on); color: #fff; }
+      button.dot { width: 28px; height: 28px; padding: 0; }
+      label { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-weight: 600; }
+      @media (max-width: 700px) { body { flex-direction: column; } aside { width: 100%; max-width: none; height: 46%; } }
+    </style>
+  </head>
+  <body>
+    <div id="view"><canvas id="stage"></canvas><div id="tip">Glisse pour tourner le dino</div></div>
+    <aside>
+      <h1>Vestiaire 3D — essai</h1>
+      <p>Les équipements refaits en 3D, posés sur le dino. Page de test : rien n'est branché dans le jeu.</p>
+      <label><input type="checkbox" id="old" /> Voir les objets actuels du jeu (pour comparer)</label>
+      <div id="slots"></div>
+      <h2>Tout d'un coup</h2>
+      <div class="row"><button id="none">Tout enlever</button><button id="next">Tenue suivante</button></div>
+      <h2>Couleur</h2>
+      <div class="row" id="colors"></div>
+      <h2>Vue</h2>
+      <div class="row" id="angles"></div>
+      <h2>Gros plan</h2>
+      <div class="row" id="zooms"></div>
+      <h2>Animation</h2>
+      <div class="row" id="clips"></div>
+    </aside>
+    <script type="module" src="/src/dino3d/gearTest.ts"></script>
+  </body>
+</html>

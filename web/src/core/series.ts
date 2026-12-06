@@ -20,6 +20,7 @@ export interface SeriesItem {
   show?: Show;
   prompt: Speech[];
   reinforce: Speech[];
+  reinforceQuick?: Speech[];
   hints: Speech[];
   /** Jeux à voix haute (voir BuiltQuestion). */
   say?: BuiltQuestion['say'];
@@ -125,7 +126,7 @@ export class Series {
       choices.splice(position, 0, q.answer);
       return {
         game, questionId: question.id, level: question.level, answer: q.answer, choices, show: q.show,
-        prompt: q.prompt, reinforce: q.reinforce, hints: q.hints ?? [], isReview, due: !!due, fruit: fruits[i],
+        prompt: q.prompt, reinforce: q.reinforce, reinforceQuick: q.reinforceQuick, hints: q.hints ?? [], isReview, due: !!due, fruit: fruits[i],
         say: q.say, fallback: q.fallback, repeatAfterMe: q.repeatAfterMe, repeat: q.repeat,
       };
     });

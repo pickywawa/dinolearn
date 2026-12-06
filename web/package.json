@@ -1,7 +1,7 @@
 {
   "name": "dinolearn-web",
   "private": true,
-  "version": "0.28.2",
+  "version": "0.29.0",
   "type": "module",
   "scripts": {
     "icons": "node scripts/build-icons.mjs",
@@ -14,6 +14,7 @@
     "piper": "node scripts/vendor-piper.mjs",
     "android": "npm run build && node scripts/app-assets.mjs && npx cap sync android",
     "ios": "npm run build && node scripts/app-assets.mjs && npx cap sync ios",
+    "play:testers": "NODE_USE_ENV_PROXY=1 node --no-warnings scripts/play-testers.mjs",
     "play:listings": "python3 fastlane/listings.py && NODE_USE_ENV_PROXY=1 node --no-warnings scripts/play-listings.mjs",
     "play:release": "python3 fastlane/changelogs.py && NODE_USE_ENV_PROXY=1 node --no-warnings scripts/play-release.mjs",
     "android:aab": "./scripts/android-aab.sh"
